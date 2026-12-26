@@ -319,7 +319,24 @@ img{display:block;max-width:100%}
       <span class="cd-eyebrow">A Sacred Celebration Awaits</span>
       Some moments become memories, some turn into stories we tell forever. As we get ready to begin a beautiful new chapter together, we'd love to have you by our side, sharing the laughter, love and little moments that make these days so special.
     </p>
-    <img id="img-logo" class="cd-logo r d4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Priyanka & Ankit Gehlawat" style="display:none"/>
+    <div id="img-logo" class="cd-logo r d4" style="text-align:center;padding:0.5rem 0">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 170" style="width:100%;max-width:320px;display:inline-block">
+        <!-- top ornament line -->
+        <line x1="30" y1="14" x2="190" y2="14" stroke="rgba(139,26,26,0.3)" stroke-width="0.6"/>
+        <circle cx="240" cy="14" r="3" fill="rgba(139,26,26,0.45)"/>
+        <line x1="290" y1="14" x2="450" y2="14" stroke="rgba(139,26,26,0.3)" stroke-width="0.6"/>
+        <!-- tag line -->
+        <text x="240" y="34" text-anchor="middle" font-family="Cinzel,serif" font-size="9" fill="rgba(100,20,10,0.55)" letter-spacing="4">#PRIYANKAWEDDSANKIT</text>
+        <!-- bride name -->
+        <text x="240" y="88" text-anchor="middle" font-family="Great Vibes,cursive" font-size="58" fill="#7A1515">Priyanka</text>
+        <!-- ampersand -->
+        <text x="240" y="115" text-anchor="middle" font-family="Italianno,cursive" font-size="32" fill="rgba(110,20,10,0.65)">&amp;</text>
+        <!-- groom name -->
+        <text x="240" y="153" text-anchor="middle" font-family="Great Vibes,cursive" font-size="58" fill="#7A1515">Ankit</text>
+        <!-- bottom ornament -->
+        <line x1="30" y1="166" x2="450" y2="166" stroke="rgba(139,26,26,0.2)" stroke-width="0.5"/>
+      </svg>
+    </div>
   </div>
 </div>
 
@@ -692,13 +709,7 @@ fetch('wedding.gif.b64').then(function(r){return r.text();}).then(function(b64){
    browser to a blob as soon as the page loads. The ?v=2 forces browsers
    that cached the first (black-background) version to fetch the new
    transparent one. */
-fetch('logo.b64?v=2').then(function(r){return r.text();}).then(function(b64){
-  var bin=atob(b64.replace(/\s+/g,''));
-  var bytes=new Uint8Array(bin.length);
-  for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-  var img=document.getElementById('img-logo');
-  if(img) img.src=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
-}).catch(function(){});
+/* logo.b64 replaced by inline SVG in HTML */
 function showMusicBtn(){
   var b=document.getElementById('music-btn');
   if(b) b.classList.add('show');
